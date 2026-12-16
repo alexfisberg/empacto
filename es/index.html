@@ -3412,6 +3412,17 @@ body { font-synthesis-weight: none; }
 @media (min-width: 1040px) {
   .team .person.is-network { grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 24px; }
 }
+
+/* Equipe com 4 pessoas: duas colunas; no desktop, foto ao lado do texto e a rede na largura toda */
+@media (min-width: 720px) {
+  .team { grid-template-columns: 1fr 1fr; }
+  .team .is-network { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) {
+  .team { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .team .person:not(.is-network) { grid-template-columns: minmax(0, 210px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 26px; }
+  .team .person:not(.is-network) .person-photo { grid-row: 1 / 3; aspect-ratio: 3 / 4; }
+}
 </style>
 <script>
 /* ===== Envio dos formulários =====
@@ -3578,7 +3589,7 @@ window.empactoSubmit = async (form, button, note, fields, subject) => {
       <a class="btn btn-clay nav-cta" href="#contact">¿Conversamos?<svg class="i" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11.5M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <div class="header-actions">
-      <nav class="lang lang-header" aria-label="Idioma"><a href="../index.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="../en/index.html" hreflang="en" lang="en" title="English">EN</a><a href="#main" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></nav>
+      <nav class="lang lang-header" aria-label="Idioma"><a href="../" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="../en/" hreflang="en" lang="en" title="English">EN</a><a href="#main" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></nav>
       <a class="btn btn-small header-cta" href="#contact">¿Conversamos?</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-menu-toggle data-open="Abrir menu" data-close="Fechar menu">
         <span class="sr-only" data-menu-label>Abrir menú</span>
@@ -3808,7 +3819,8 @@ window.empactoSubmit = async (form, button, note, fields, subject) => {
       </header>
       <ul class="team"><li class="person reveal" style="--rd:0.00s"><img class="person-photo" src="../img/manuela.jpg" alt="Manuela Beserra, sonriente, frente a una pared de follaje" width="800" height="800" style="object-position:50% 30%" loading="lazy"><div><p class="role">Cofundadora</p><h3>Manuela Beserra</h3></div><p>En el tercer sector desde 2016, trabaja en la gestión de procesos y proyectos, fortaleciendo instituciones y conduciendo iniciativas de inversión social privada. Su trayectoria reúne experiencia en mapeo de iniciativas sociales, monitoreo de organizaciones, revisión estratégica y articulación entre empresas y organizaciones sociales para estrategias de impacto, además de experiencia en facilitación de grupos y procesos.</p></li><li class="person reveal" style="--rd:0.08s"><img class="person-photo" src="../img/alex.jpg" alt="Alex Fisberg, sonriente, con una cámara fotográfica en las manos" width="1200" height="900" style="object-position:50% 40%" loading="lazy"><div><p class="role">Cofundador</p><h3>Alex Fisberg</h3></div><p>Casi 20 años en el sector de Impacto Social, con experiencia en India, Medio Oriente, África y la Amazonía. Ocupó cargos gerenciales en fundaciones y organizaciones sociales, además de emprender diversas iniciativas a lo largo de su carrera. Fundó organizaciones propias y contribuyó a la creación de decenas de otros institutos, además de actuar como consejero y mentor. En paralelo, también trabaja como fotodocumentalista enfocado en temas sociales y ambientales.</p></li>
         <li class="person reveal" style="--rd:0.16s"><img class="person-photo" src="../img/gustavo.jpg" alt="Gustavo Novaes, sonriendo, con camisa rosa, frente a una pared clara" width="1200" height="900" style="object-position:50% 35%" loading="lazy"><div><p class="role">Consultor especialista</p><h3>Gustavo Novaes</h3></div><p>Trabaja en el sector de impacto social desde hace más de 14 años, con experiencia en América Latina, el Caribe, Asia y África, en ONG internacionales y organismos multilaterales, donde lideró la implementación de programas, condujo investigaciones y evaluaciones de impacto, diseñó sistemas de monitoreo y evaluación y movilizó recursos para programas sociales. En Brasil, cofundó Maningue, consultora que apoyó a organizaciones en la construcción de teorías de cambio y de sistemas de monitoreo y evaluación, así como en el uso de evidencias. También facilitó talleres y formaciones para equipos de ONG, gobiernos y organizaciones internacionales. Actualmente se dedica a la aplicación de la Inteligencia Artificial para el impacto social.</p></li>
-        <li class="person is-network reveal" style="--rd:.24s"><span class="avatar" aria-hidden="true">+</span><div><p class="role">Especialistas</p><h3>Red EmPacto</h3></div><p>Investigadores, facilitadores y especialistas en recaudación, sostenibilidad y comunicación que se suman a cada proyecto.</p><a class="link-arrow" href="mailto:alex@mochilasocial.com?subject=Quiero%20formar%20parte%20de%20la%20red%20EmPacto">Quiero ser parte de la red<svg class="i" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11.5M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="person reveal" style="--rd:0.24s"><img class="person-photo" src="../img/vitor.jpg" alt="Vitor Motomura, sonriendo, con camiseta amarilla, frente a un fondo claro" width="624" height="832" style="object-position:50% 20%" loading="lazy"><div><p class="role">Consultor</p><h3>Vitor Motomura</h3></div><p>Administrador público por la FGV-SP, tiene experiencia en el tercer sector con liderazgos comunitarios en la periferia de São Paulo y en capacitación de ejecutivos y consultoría estratégica, como facilitador de simuladores y dinámicas de negocios. Paralelamente, emprendió una franquicia, fundó una pequeña editorial de memorias familiares y una consultora para estudios de arquitectura. Tiene un posgrado en Terapias Corporales Neorreichianas y es instructor de Aikido.</p></li>
+        <li class="person is-network reveal" style="--rd:.32s"><span class="avatar" aria-hidden="true">+</span><div><p class="role">Especialistas</p><h3>Red EmPacto</h3></div><p>Investigadores, facilitadores y especialistas en recaudación, sostenibilidad y comunicación que se suman a cada proyecto.</p><a class="link-arrow" href="mailto:alex@mochilasocial.com?subject=Quiero%20formar%20parte%20de%20la%20red%20EmPacto">Quiero ser parte de la red<svg class="i" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11.5M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -3849,7 +3861,7 @@ window.empactoSubmit = async (form, button, note, fields, subject) => {
       <div class="footer-contact">
         <p class="footer-h">Contacto</p>
         <a href="mailto:alex@mochilasocial.com">alex@mochilasocial.com</a>
-        <nav class="lang lang-footer" aria-label="Idioma"><a href="../index.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="../en/index.html" hreflang="en" lang="en" title="English">EN</a><a href="#main" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></nav>
+        <nav class="lang lang-footer" aria-label="Idioma"><a href="../" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="../en/" hreflang="en" lang="en" title="English">EN</a><a href="#main" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></nav>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 EmPacto</span></div>
